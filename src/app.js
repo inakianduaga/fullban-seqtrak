@@ -398,6 +398,17 @@
   const stripsEl = document.getElementById('mix-strips');
   const sndHead = document.getElementById('snd-head');
   const sndGrid = document.getElementById('snd-grid');
+  const mixPage = document.getElementById('page-mix');
+  function mixView(sound,clips=false) {
+    mixPage.classList.toggle('show-clips',clips);
+    mixPage.classList.toggle('show-sound',sound);
+    mixPage.querySelectorAll('.mix-switch button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===(sound?'sound':clips?'clips':'tracks'))));
+  }
+  mixPage.querySelectorAll('.mix-switch button').forEach(b=>b.onclick=()=>{
+    mixView(b.dataset.view==='sound',b.dataset.view==='clips');
+    const left=mixPage.querySelector('.mix-left');
+    left.scrollTop=0;
+  });
   let selTrack = 7;
   let soloTrack = -1;
 
@@ -434,7 +445,7 @@
     });
     btns.append(mute, solo);
     s.appendChild(btns);
-    s.querySelector('.strip-name').addEventListener('click', () => selectTrack(p));
+    s.querySelector('.strip-name').addEventListener('click', () => { selectTrack(p); mixView(true); });
     {                                                         // v9p: every strip shows its type; drum tracks 1-7 can change it
       const tb = document.createElement(p < 7 ? 'button' : 'div'); tb.className = 'strip-type' + (p < 7 ? ' can' : '');
       tb.dataset.track = p; tb.textContent = stripTypeText(p);
@@ -1760,7 +1771,7 @@
   }, true);
 
   // ======================= PIANO ROLL (MPC style) =======================
-  const pr = { tool: 'draw', grid: 120, len: 120, lowest: 48, rows: 36, snap: true, sel: new Set(), vel: 100, clip: null, pending: null, selBox: null, zx: 1 };
+  const pr = { tool: 'draw', grid: 120, len: 120, lowest: matchMedia('(pointer:coarse)').matches ? 54 : 48, rows: matchMedia('(pointer:coarse)').matches ? 16 : 36, snap: true, sel: new Set(), vel: 100, clip: null, pending: null, selBox: null, zx: 1 };
   window.addEventListener('keydown', e => { if (e.key === 'Escape' && pr.pending) { pr.pending = null; renderSeq(); } });
   // v9aw: SPACE = play / stop while the sequencer page is open (from swazi-71)
   window.addEventListener('keydown', e => {
@@ -2415,6 +2426,7 @@
     c.addEventListener('pointerdown', e => {
       if (e.button !== 0) return;
       c._drag = false;
+      if(e.pointerType==='touch') return;
       const f = volFaders[p], d = SEQTRAK.P.volume(p), pd = SEQTRAK.P.pan(p), k = panKnobs[p];
       if (!f || !k) return;
       const sx = e.clientX, sy = e.clientY, sv = f.getValue(), sp = k.getValue();

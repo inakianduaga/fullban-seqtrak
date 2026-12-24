@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 
 with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=os.getenv("CHROMIUM"))
-    for width,height in [(360,780),(384,824),(412,915),(915,412),(1440,900)]:
+    for width,height in [(360,780),(384,824),(412,915),(780,360),(915,412),(1440,900)]:
         page=browser.new_page(viewport=dict(width=width,height=height),has_touch=width<1000)
         page.set_default_timeout(3000)
         errors=[]
@@ -14,6 +14,13 @@ with sync_playwright() as pw:
         find=page.locator
         def send(*message):
             page.evaluate("d=>MIDIManager.inject(d)",list(message))
+        if width<1100:
+            find('[data-view=sound]').click()
+            assert find('.mix-right').evaluate('e=>e.clientWidth>0 && e.scrollWidth<=e.clientWidth+1')
+            find('[data-view=clips]').click()
+            assert find('.mix-left').is_visible()
+            find('[data-view=tracks]').click()
+            assert find('.strip').first.bounding_box()['width']>=70
         find('[data-page=controller]').click()
         find('#st-learn').click()
         send(0xb7,0x5b,0x56)
@@ -48,6 +55,10 @@ with sync_playwright() as pw:
         if 'focused' not in find('#page-launch').get_attribute('class'):
             find('#focus-roll').click()
         assert find('.page-map button').count()==8
+        if height<=500:
+            rect=find('.pr-grid').bounding_box()
+            assert rect['y']<155 and rect['height']>=height-150
+            assert not find('#page-tabs').is_visible()
         find('.page-map button').last.click()
         page.wait_for_function("document.querySelector('.pr-scr').scrollLeft>100")
         assert find('#page-launch').evaluate('e=>e.scrollWidth<=e.clientWidth+1')

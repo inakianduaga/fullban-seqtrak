@@ -56,6 +56,11 @@
 
     <!-- MIX: mixer strips + selected track's sound -->
     <section id="page-mix" class="page active">
+      <div class="mix-switch">
+        <button aria-pressed="true" data-view="tracks">Mixer</button>
+        <button data-view="clips">Clips</button>
+        <button aria-pressed="false" data-view="sound">Sound</button>
+      </div>
       <div class="mix-left panel-glass">
         <div class="mix-strips" id="mix-strips"></div>
         <div class="clip-grid" id="launch-grid"></div>
