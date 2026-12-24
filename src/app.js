@@ -1196,6 +1196,15 @@
     focusRoll.textContent=on?'Show controls':'Focus roll';
     launchPage.scrollTop=0;
   }
+  const seqMore=document.getElementById('seq-more');
+  function expandTools(open) {
+    launchPage.classList.toggle('show-tools',open);
+    seqMore.setAttribute('aria-expanded',String(open));
+    seqMore.textContent=open?'Less':'More';
+    launchPage.scrollTop=0;
+  }
+  seqMore.onclick=()=>expandTools(!launchPage.classList.contains('show-tools'));
+  document.querySelectorAll('.seq-mode,.tab').forEach(b=>b.addEventListener('click',()=>expandTools(false)));
   focusRoll.onclick=()=>focusEditor(!launchPage.classList.contains('focused'));
   function renderSeq() {
     focusRoll.hidden=seqMode!=='roll'||!usesRoll(seqTrack);
@@ -1226,6 +1235,7 @@
     const grid = document.createElement('div'); grid.className = 'pad64';
     const rows = Math.max(4, Math.ceil(seqLen / 16));                    // v9o: 64 pads, 128 only at 128 steps
     grid.style.setProperty('--rows', rows);
+    grid.style.setProperty('--used-rows', Math.ceil(seqLen / 16));
     for (let s = 0; s < rows * 16; s++) {
       const btn = document.createElement('button');
       btn.className = 'seq-step' + (s % 4 === 0 ? ' beat-start' : '') + (s % 16 === 0 ? ' bar-start' : '') + (s >= seqLen ? ' off' : '');

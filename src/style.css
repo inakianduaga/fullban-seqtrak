@@ -1500,3 +1500,53 @@ button { touch-action: manipulation; }
  .st-edit{padding-top:12px}
  .st-edit p,.st-edit label{font-size:16px}
 }
+
+/* Landscape step workspace. Leave transport and every mode one tap away. */
+#seq-more{display:none}
+@media (orientation:landscape) and (max-height:540px) and (max-width:1100px){
+ #app:has(#page-launch:not(.hidden,.focused,.show-tools)) #topbar{display:none}
+ #page-launch:not(.focused){
+  padding:4px 7px;gap:4px;background:#0b111a;
+  --control-h:clamp(36px,10dvh,44px);
+ }
+ #page-launch:not(.focused) .seq-section{gap:4px;flex:1 0 auto;height:auto}
+ #page-launch:not(.focused) .seq-tracks{grid-template-columns:repeat(11,minmax(50px,1fr));gap:3px}
+ #page-launch:not(.focused) .lg-ms{padding:0 1px 2px}
+ #page-launch:not(.focused) .lg-ms button{min-width:0}
+ #page-launch:not(.focused) .lg-name{display:flex;align-items:center;justify-content:center;min-height:var(--control-h);padding:0 2px;gap:1px}
+ #page-launch:not(.focused) .lg-name b{font-size:11px;white-space:nowrap;letter-spacing:0}
+ #page-launch:not(.focused) .lg-name em{display:none}
+ #page-launch:not(.focused) .lg-name small{font-size:9px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;height:auto;display:block}
+ #page-launch:not(.focused,.show-tools) :is(.lg-ms,.lg-name small,.seq-edit .danger,.seq-bpm){display:none}
+ #page-launch:not(.focused) .seq-top{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:4px 7px}
+ #page-launch:not(.focused) .seq-top button{min-height:var(--control-h)!important;min-width:0;padding:0 6px;letter-spacing:.25px}
+ #page-launch:not(.focused) .seq-transport{grid-row:1;grid-column:1;gap:3px}
+ #page-launch:not(.focused) .seq-transport button{width:clamp(38px,5vw,52px)}
+ #page-launch:not(.focused) .seq-modes{grid-column:2/-1;grid-row:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:0;border:0}
+ #page-launch:not(.focused) .seq-modes button{font-size:clamp(9px,1.3vw,12px);padding:0 2px}
+ #page-launch:not(.focused) :is(.seq-patterns,.seq-length){gap:3px}
+ #page-launch:not(.focused) :is(.pattern-btn,.len-btn){width:clamp(36px,5.6vw,58px);font-size:12px}
+ #page-launch:not(.focused) .seq-patterns{grid-area:2/1/3/3;width:fit-content}
+ #page-launch:not(.focused) .seq-length{grid-area:2/2/3/3;justify-self:end}
+ #page-launch:not(.focused) .seq-edit{grid-area:2/3}
+ #page-launch:not(.focused) #seq-more{display:block;grid-area:2/4;color:#b9daff;background:#172a40;border:1px solid #335478;min-width:56px}
+ #page-launch:not(.focused) #focus-roll:not([hidden]){grid-area:3/1}
+ #page-launch:not(.focused).show-tools .seq-edit{grid-area:3/1/4/3}
+ #page-launch:not(.focused).show-tools .seq-bpm{grid-area:3/2/4/-1;justify-self:end}
+ #page-launch:not(.focused).show-tools #focus-roll:not([hidden]){grid-area:4/1}
+ #page-launch:not(.focused) .seq-body{gap:5px}
+ #page-launch:not(.focused,.show-tools):has(.seq-body:is([data-mode=mono],[data-mode=poly])) .seq-msg{order:5;color:#98acc2}
+ #page-launch:not(.focused) .seq-body:is([data-mode=mono],[data-mode=poly]) .step-edit{order:3;margin:0;gap:4px}
+ #page-launch:not(.focused) .step-edit button{min-height:35px}
+ #page-launch:not(.focused) .pad64{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));grid-template-rows:repeat(var(--used-rows),minmax(43px,1fr));gap:3px;flex:none;min-height:0;height:clamp(calc(var(--used-rows) * 46px),calc(100dvh - 278px),96px);overflow-y:auto;scrollbar-width:thin}
+ #page-launch:not(.focused) .pad64 .seq-step.off{display:none}
+ #page-launch:not(.focused) .pad64 .seq-step{min-height:42px;border-radius:6px;background-color:#172333}
+ #page-launch:not(.focused) .seq-step:not(.on) i{color:#a7bacf;font-size:11px}
+ #page-launch:not(.focused) .pad-row{margin:0;gap:3px}
+ #page-launch:not(.focused) .pad{min-height:clamp(44px,14dvh,68px)}
+}
+@media(orientation:landscape) and (max-height:540px) and (max-width:750px){
+ #page-launch:not(.focused) .seq-lbl{display:none}
+ #page-launch:not(.focused) .seq-top{column-gap:4px}
+ #page-launch:not(.focused) :is(.pattern-btn,.len-btn){width:clamp(29px,5.7vw,39px)}
+}

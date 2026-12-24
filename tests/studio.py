@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 
 with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=os.getenv("CHROMIUM"))
-    for width,height in [(360,780),(384,824),(412,915),(780,360),(915,412),(834,1194),(1194,834),(834,1210),(1210,834),(1280,720),(1366,768),(1440,900),(1920,1080),(2560,1440)]:
+    for width,height in [(360,780),(384,824),(412,915),(780,360),(850,410),(915,412),(834,1194),(1194,834),(834,1210),(1210,834),(1280,720),(1366,768),(1440,900),(1920,1080),(2560,1440)]:
         page=browser.new_page(viewport=dict(width=width,height=height),has_touch=width<=1210)
         page.set_default_timeout(6000)
         errors=[]
@@ -58,6 +58,22 @@ with sync_playwright() as pw:
         assert 'Ch8 CC 91' in find('#st-title').inner_text()
         assert not find('#st-arm').is_checked()
         find('[data-page=launch]').click()
+        if height<=500:
+            assert find('.pad64 .seq-step:visible').count()==16
+            assert find('.pad64').bounding_box()['y']<=150
+            keys=find('.pad-row').bounding_box()
+            assert keys['y']+keys['height']<=find('#page-tabs').bounding_box()['y']
+            assert find('.seq-tracks').evaluate('e=>e.scrollWidth<=e.clientWidth')
+            patterns=find('.seq-patterns').bounding_box()
+            assert patterns['x']+patterns['width']<=find('.seq-length').bounding_box()['x']
+            find('#seq-more').click()
+            assert find('.seq-bpm').is_visible() and find('.seq-edit .danger').first.is_visible()
+            assert find('.lg-ms:visible').count()==11
+            assert find('.lg-ms').evaluate_all('els=>els.every(e=>e.scrollWidth<=e.clientWidth)')
+            find('#seq-more').click()
+            assert not find('.seq-bpm').is_visible()
+            find('[data-len="64"]').click()
+            assert find('.pad64 .seq-step:visible').count()==64
         find('[data-len="128"]').click()
         find('[data-mode=roll]').first.click()
         if 'focused' not in find('#page-launch').get_attribute('class'):
