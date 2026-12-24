@@ -1,0 +1,77 @@
+"""Run with Python Playwright and installed Chromium or CHROMIUM=/path/to/chrome."""
+import os
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+with sync_playwright() as pw:
+    browser=pw.chromium.launch(executable_path=os.getenv("CHROMIUM"))
+    for width,height in [(360,780),(384,824),(412,915),(915,412),(1440,900)]:
+        page=browser.new_page(viewport=dict(width=width,height=height),has_touch=width<1000)
+        page.set_default_timeout(3000)
+        errors=[]
+        page.on("pageerror",lambda e: errors.append(str(e)))
+        page.goto((Path(__file__).resolve().parents[1]/"index.html").as_uri())
+        find=page.locator
+        def send(*message):
+            page.evaluate("d=>MIDIManager.inject(d)",list(message))
+        find('[data-page=controller]').click()
+        find('#st-learn').click()
+        send(0xb7,0x5b,0x56)
+        assert 'Ch8 CC 91' in find('#st-title').inner_text()
+        assert find('#st-knobs strong').first.inner_text()=='86'
+        find('#st-target').select_option('74')
+        page.evaluate('''() => {window.sent=[]; MIDIManager.sendCC=(...args)=>sent.push(args);
+                       MIDIManager.isConnected=()=>true;}''')
+        send(0xb7,91,80)
+        assert page.evaluate('sent')==[]
+        find('#st-arm').check()
+        send(0xb7,91,82)
+        assert page.evaluate('sent')==[[7,74,82]]
+        page.evaluate('MIDIManager.isConnected=()=>false')
+        find('[aria-label="Pad A1"]').click()
+        find('#st-learn').click()
+        send(0x90,60,22)
+        assert 'Ch1 Note 60' in find('#st-title').inner_text()
+        send(0x80,60,0)
+        assert find('#st-keys .lit').count()==0
+        send(0x97,64,30)
+        assert find('#st-keys .lit').count()==1
+        send(0x87,64,0)
+        assert find('#st-keys .lit').count()==0
+        page.reload()
+        find('[data-page=controller]').click()
+        assert 'Ch8 CC 91' in find('#st-title').inner_text()
+        assert not find('#st-arm').is_checked()
+        find('[data-page=launch]').click()
+        find('[data-len="128"]').click()
+        find('[data-mode=roll]').first.click()
+        if 'focused' not in find('#page-launch').get_attribute('class'):
+            find('#focus-roll').click()
+        assert find('.page-map button').count()==8
+        find('.page-map button').last.click()
+        page.wait_for_function("document.querySelector('.pr-scr').scrollLeft>100")
+        assert find('#page-launch').evaluate('e=>e.scrollWidth<=e.clientWidth+1')
+        find('.page-ops button').first.click()
+        assert find('.pr-scr').evaluate('e=>e.scrollLeft')==0
+        page.evaluate("""() => {
+            const wrap=document.querySelector('.pr'), scr=wrap.querySelector('.pr-scr');
+            wrap.querySelector('.page-strip').remove();
+            window.writes=[];
+            PatternPages.attach({wrap,scr,grid:wrap.querySelector('.pr-grid'),
+              events:[{time:240,note:60,vel:22,gate:90}],total:15360,offset:0,
+              pageTicks:1920,identity:'test',zoom:()=>{},commit:add=>{writes.push(add)}});
+        }""")
+        ops=find('.page-ops button')
+        ops.nth(1).click()
+        ops.nth(2).click()
+        assert page.evaluate('writes')==[]
+        find('.page-map button').nth(3).click()
+        ops.nth(2).click()
+        assert page.evaluate('writes[0]')==[dict(time=6000,note=60,vel=22,gate=90)]
+        find('.page-map button').first.click()
+        ops.nth(3).click()
+        assert page.evaluate('writes[1][0].time')==2160
+        assert not errors,errors
+        print(width,height,'PASS')
+        page.close()
+    browser.close()

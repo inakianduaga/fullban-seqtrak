@@ -485,6 +485,7 @@
     if (!(p >= 0 && p <= 10)) return;
     const changed = p !== selTrack;
     selTrack = p;
+    Studio.setTrack(p);
     stripsEl.querySelectorAll('.strip').forEach(s => s.classList.toggle('sel', +s.dataset.track === p));
     buildSound(p);
     if (!fromUnit && MIDIManager.isConnected()) MIDIManager.send(SEQTRAK.buildParam(SEQTRAK.CURRENT_PART, p));
@@ -1022,10 +1023,11 @@
   // v9ac: whatever is read from the unit for a track's selected clip also says whether that clip holds notes (notes added on the SEQTRAK itself)
   function markHas(p, v) { try { if (typeof patSel[p] === 'number') { setHas(p, patSel[p], v); paintHas(); } } catch (e) {} }
   async function readRoll(p) {
+    const originalPattern=patSel[p];
     const list = [];
     for (let idx = 0; idx < 1024; idx++) {
       const d = await askRetry(SEQTRAK.ROLL.readAddr(p, idx), 450, 3);
-      if (d === null) return null;                      // lost replies: don't trust a partial list
+      if (d === null || originalPattern !== patSel[p]) { rollEvents[p]=null; return null; } // lost replies: don't trust a partial list
       if (d.length < 8) break;                          // empty reply = end of the list
       list.push({ idx, time: (d[0] << 7) | d[1], type: d[2], note: d[3], vel: d[4], gate: (d[6] << 7) | d[7] });
     }
@@ -1171,10 +1173,25 @@
   // ---- mode tabs ----
   document.querySelectorAll('.seq-mode').forEach(b => b.addEventListener('click', () => {
     seqMode = b.dataset.mode;
+    if(seqMode==='roll'&&usesRoll(seqTrack)&&matchMedia('(max-width: 800px), (pointer:coarse)').matches)focusEditor(true);
     document.querySelectorAll('.seq-mode').forEach(x => x.classList.toggle('active', x === b));
     renderSeq();
   }));
+  let prContext="";
+  const focusRoll=document.getElementById('focus-roll');
+  const launchPage=document.getElementById('page-launch');
+  function focusEditor(on){
+    launchPage.classList.toggle('focused',on);
+    focusRoll.textContent=on?'Show controls':'Focus roll';
+    launchPage.scrollTop=0;
+  }
+  focusRoll.onclick=()=>focusEditor(!launchPage.classList.contains('focused'));
   function renderSeq() {
+    focusRoll.hidden=seqMode!=='roll'||!usesRoll(seqTrack);
+    if(focusRoll.hidden && launchPage.classList.contains('focused')) focusEditor(false);
+    if(prContext!==seqTrack+':'+patSel[seqTrack]){
+      prContext=seqTrack+':'+patSel[seqTrack];pr.pending=null;pr.sel.clear();pr.selBox=null;
+    }
     unreg(seqBody);
     seqBody.innerHTML = '';
     seqBody.dataset.mode = seqMode;
@@ -1757,7 +1774,7 @@
     if (e.code !== 'Space' || e.target.closest?.('input, textarea, select, [contenteditable]') || !launchVisible()) return;
     e.preventDefault(); e.stopImmediatePropagation();
   }, true);
-  const PR_HINT = 'LEFT-click adds a note (drag moves it). RIGHT-click deletes a note. MIDDLE-drag highlights notes; right-click the highlight for DELETE / COPY / PASTE / MOVE. TOUCH: a long-press does what right/middle-click does (on a note = delete; on empty then drag = highlight; on the highlight = menu).';
+  const PR_HINT = matchMedia('(pointer:coarse)').matches ? 'Tap to draw. Hold empty space to select. Pinch to zoom. Pan with two fingers.' : 'LEFT-click adds a note (drag moves it). RIGHT-click deletes a note. MIDDLE-drag highlights notes; right-click the highlight for DELETE / COPY / PASTE / MOVE. TOUCH: a long-press does what right/middle-click does (on a note = delete; on empty then drag = highlight; on the highlight = menu).';
   function inScale(n) { const sc = SCALES[cs.scale] || SCALES.Major; return sc.includes(((n - cs.key) % 12 + 12) % 12); }
   function snapPitch(n) { if (!pr.snap) return n; for (let d = 0; d < 12; d++) { if (inScale(n - d)) return n - d; if (inScale(n + d)) return n + d; } return n; }
   // ---- v9an: pinch zoom on the piano roll (spread sideways = zoom time, spread up/down = fewer, bigger pitch rows) ----
@@ -2028,6 +2045,9 @@
       if (l.kind === 'place' && pr.pending) {
         clearGhost();
         const add = notesAt(aim(ev), pr.pending.clip), pd = pr.pending;
+        if (add.length !== pd.clip.notes.length) {
+          pr.pending=null; renderSeq(); seqMsg.textContent='Selection exceeds the pattern. No notes changed.'; return;
+        }
         if (pd.off || add.length) pr.pending = null;
         if (!add.length) { renderSeq(); return; }
         if (pd.off && add.length === pd.src.length && add.every((k, i) => k.time === pd.src[i].time && k.note === pd.src[i].note)) { renderSeq(); return; }   // dropped back where it was
@@ -2066,7 +2086,8 @@
         grid.appendChild(band.el); grid.setPointerCapture(ev.pointerId); return;
       }
       if (pr.pending && ev.pointerType === 'mouse') {                                  // MOVE / PASTE waiting for a left-click
-        const add = notesAt(cellAt(ev), pr.pending.clip); if (!add.length) return;
+        const add = notesAt(cellAt(ev), pr.pending.clip);
+        if (add.length !== pr.pending.clip.notes.length) { seqMsg.textContent='Selection exceeds the pattern. Choose an earlier step.'; return; }
         const pd = pr.pending;
         pr.pending = null;                                                             // one paste / move per click
         if (pd.mode === 'move') { pr.sel.clear(); pr.selBox = null; rollEdit(p, pd.src, add); }
@@ -2115,7 +2136,7 @@
     area.append(keys, grid);
     // beat ruler
     const ruler = document.createElement('div'); ruler.className = 'pr-ruler';
-    ruler.style.gridTemplateColumns = `repeat(${seqLen}, 1fr)`;
+    ruler.style.gridTemplateColumns = `repeat(${seqLen}, minmax(0,1fr))`;
     for (let s = 0; s < seqLen; s++) { const c = document.createElement('span'); c.textContent = s % 4 === 0 ? (s / 4 + 1) : ''; ruler.appendChild(c); }
     // v9an: pinch / ctrl+wheel zoom - the roll sits in a scroller; zooming in widens the inner block (ruler, notes, velocity stay lined up)
     const scr = document.createElement('div'); scr.className = 'pr-scr';
@@ -2164,6 +2185,20 @@
     scr.appendChild(inner); wrap.appendChild(scr);
     scr.addEventListener('wheel', ev => { ev.preventDefault(); if (ev.ctrlKey) setZoomX(pr.zx * (ev.deltaY < 0 ? 1.25 : 0.8), ev.clientX); else if (ev.shiftKey) scr.scrollLeft += ev.deltaY; else { const lo = Math.max(0, Math.min(127 - pr.rows, pr.lowest + (ev.deltaY < 0 ? 2 : -2))); if (lo !== pr.lowest) { pr.lowest = lo; const sl = scr.scrollLeft; renderSeq(); const ns = seqBody.querySelector('.pr-scr'); if (ns) ns.scrollLeft = sl; } } }, { passive: false });
     seqBody.appendChild(wrap);
+    const pattern = patSel[p];
+    if(seqLen>32)ruler.classList.add('dense');
+    focusRoll.title=tk.name+' • Pattern '+(pattern+1);
+    PatternPages.attach({wrap, scr, grid, events:evs, total, offset:rollOff(p), pageTicks:16*TPS,
+      identity:[p,pattern,seqLen].join(':'),
+      zoom:z=>{pr.zx=z;},
+      commit:add=>{
+        if (!MIDIManager.isConnected()) return 'Connect the SEQTRAK first.';
+        if (busy || playing || recOn) return 'Stop playback and wait for sync.';
+        if (seqTrack!==p || patSel[p]!==pattern || rollEvents[p]!==evs) return 'Refresh the track first.';
+        if (evs.length+add.length>1024) return 'Too many events for this pattern.';
+        rollEdit(p,[],add);
+      }
+    });
     // start scrolled so the notes are in view
     if (evs.length && !pr.autoScrolled) {
       pr.autoScrolled = true;
@@ -2211,6 +2246,7 @@
     if (v && !playing) playT0 = performance.now();
     if (!v) { playT0 = 0; lastTickAt = 0; }
     playing = v;
+    Studio.transport(v);
     if (v) startFree(); else stopFree();
     { const lg = document.getElementById('launch-grid'); if (lg) lg.classList.toggle('is-playing', v); }
     document.querySelectorAll('.seq-play, #seq-play').forEach(b => b.classList.toggle('on', v));
@@ -3084,6 +3120,7 @@
 
   // ---- Incoming MIDI: everything the SEQTRAK sends moves the matching control ----
   MIDIManager.onMidiMessage = (data) => {
+    Studio.input(data);
     if (data[0] === 0xF0) {
       const pc = SEQTRAK.parseParamChange(data);
       if (!pc) return;
@@ -3217,7 +3254,7 @@
       }
     });
   }
-  MIDIManager.onDisconnect = () => updateMidiStatus(false);
+  MIDIManager.onDisconnect = () => { Studio.reset(); updateMidiStatus(false); };
   // Bluetooth status light: green connected, amber reconnecting, red lost (tap MIDI to retry)
   MIDIManager.onBleState = st => {
     midiBtn.classList.toggle('reconnecting', st === 'reconnecting');

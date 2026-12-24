@@ -1278,6 +1278,87 @@ button { touch-action: manipulation; }
 .pr-sus { position: relative; height: 34px; margin: 4px 0 0 46px; border: 1px solid #1c2836; border-radius: 6px; background: #070b10; overflow: hidden; cursor: crosshair; touch-action: none; }
 .pr-sspan { position: absolute; top: 14px; bottom: 4px; background: #3aa0ff; border-radius: 3px; box-shadow: 0 0 8px #3aa0ff; pointer-events: none; }
 
+/* Mobile studio */
+#page-tabs .tab { flex:1 0 auto; min-width:max-content; white-space:nowrap; padding:0 12px; min-height:44px; letter-spacing:1px }
+#page-controller {background:#0b111a; padding:16px max(12px,calc((100% - 940px)/2)) 36px;color:#eef6ff}
+#page-controller button,#page-controller select,.page-strip button {border:1px solid #33455b; background:#172333;color:#dbeafa;border-radius:9px;min-height:44px;padding:0 12px;font:600 13px system-ui;cursor:pointer}
+#page-controller :disabled{opacity:.5}
+#page-controller h2 {font:700 23px system-ui; margin:2px 0}
+#page-controller h3 {display:flex;align-items:center;justify-content:space-between;font:600 15px system-ui;margin:10px 0;min-height:44px}
+.st-head,.st-actions,.page-ops,.page-map{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.st-head small {font:700 10px system-ui;color:#79bcff;letter-spacing:2px}
+#st-stream {margin-top:12px;padding:12px;background:#10292e;color:#79f1d2;border-radius:9px;font:14px monospace}
+.st-deck,.st-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.st-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#page-controller .st-grid button {padding:8px 0;display:grid;justify-items:center;gap:3px;position:relative;overflow:hidden;font-size:11px}
+.st-grid button:after {content:'';position:absolute;bottom:0;left:0;height:3px;width:var(--level);background:#66ead8}
+.st-grid strong {font:600 18px system-ui}
+.st-grid small {font:10px system-ui;color:#abc0d8}
+#st-knobs strong {background:radial-gradient(circle,#111c2a 60%,transparent 62%),conic-gradient(#67e6d1 var(--level),#354760 0);width:46px;line-height:46px;border-radius:50%;font-size:15px}
+#page-controller [aria-pressed=true],.page-strip [aria-pressed=true],#page-controller #st-learn{background:#163b61;border-color:#56acff;color:white}
+#st-keys {display:flex;margin:16px 0;height:64px;gap:2px}
+#st-keys i {background:#d4dfef;border-radius:0 0 4px 4px;flex:1}
+#st-keys i.black{background:#101b28;height:62%;margin:0 -2.2%;z-index:1;flex:.68}
+#st-keys i.lit{background:#32cdb5}
+.st-edit {border-top:1px solid #263648}
+.st-edit p,.st-edit label {font:13px/1.5 system-ui;color:#a8bdd2;margin:9px 0}
+.st-edit label{display:flex;gap:10px;align-items:center;min-height:44px}
+#st-arm{width:20px;height:20px;accent-color:#ff9955}
+.st-actions select{flex:1;min-width:0}
+.page-strip{padding:7px 0;display:grid;gap:6px;min-width:0}
+.page-map{overflow-x:auto;gap:4px}
+.page-map button {position:relative;overflow:hidden;flex:1 0 43px;padding:0 0 16px}
+.page-map i{position:absolute;background:#62e1cd;height:2px}
+.page-line{position:absolute;top:0;bottom:0;border-left:2px solid #58acf7;pointer-events:none}
+.page-strip output{font:12px system-ui;color:#a5cbee;min-height:18px}
+.page-ops button{flex:1 0 auto;padding:0 5px}
+@media(max-width:800px),(pointer:coarse){
+ #page-tabs{order:10;padding:3px 4px max(3px,env(safe-area-inset-bottom))}
+ #page-tabs .tab{font-size:11px;letter-spacing:.5px;padding:0 10px}
+ #page-launch .seq-tracks{overflow-x:auto;grid-template-columns:repeat(11,94px)}
+ #page-launch .lg-ms button,.seq-mode,.seq-top button,.pr-tb button{min-height:44px!important;min-width:42px}
+ #page-launch .seq-section,.seq-body,.pr,.seq-top{min-width:0;max-width:100%}
+ #page-launch .seq-modes{flex:1 0 100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));order:-1}
+ #page-launch .seq-mode{white-space:normal;padding:4px}
+ #page-launch .seq-mode[data-mode=roll]{order:-1}
+ #page-launch .seq-top{gap:6px}
+ .pr-tb{flex-wrap:nowrap;overflow-x:auto;flex-shrink:0}
+ .pr-tb>*{flex-shrink:0}
+ .pr-scr{min-height:365px}
+ .pr-area{min-height:295px}
+ .seq-msg{max-height:44px;overflow:auto}
+ #page-controller{padding-top:10px}
+}
+@media(max-width:680px){
+ .st-deck{grid-template-columns:1fr;gap:0}
+ #page-controller h3{margin:4px 0}
+ #st-keys{height:48px;margin:12px 0}
+ #page-controller .st-grid button{padding:6px 0}
+}
+#page-launch.focused :is(.seq-tracks,.seq-modes,.seq-patterns,.seq-length,.seq-bpm,.pr-vtb,.seq-edit .danger){display:none}
+#page-launch.focused .seq-msg:empty{display:none}
+#page-launch.focused .seq-msg{font-size:11px;max-height:28px;overflow:auto}
+#page-launch.focused .seq-top{justify-content:space-between}
+#page-launch.focused .seq-section{height:auto}
+#page-launch.focused .pr-area{min-height:max(310px,calc(100dvh - 465px))}
+#page-launch.focused .pr-scr{flex:none}
+#page-launch.focused .pr-tb {overflow-x:auto;flex-wrap:nowrap}
+#page-launch.focused .pr-tb>*{flex-shrink:0}
+#page-launch.focused {background:#0b111a}
+#page-launch .seq-tracks .lg-ms button{font-size:12px}
+#page-launch .seq-tracks .lg-track{min-width:0}
+@media(max-height:500px) and (orientation:landscape){
+ #page-launch.focused .seq-msg{max-height:18px}
+ #page-launch.focused .page-strip{grid-template-columns:1fr 1fr;gap:3px;padding:0}
+ #page-launch.focused .page-strip output{grid-column:span 2}
+ #page-launch.focused .pr-area{min-height:240px}
+}
+.pr-inner{container-type:inline-size}
+@container(max-width:625px){.pr-ruler.dense span:not(:nth-child(16n+1)){visibility:hidden}}
+.page-map,.page-ops{min-width:0}
+.page-strip{grid-template-columns:minmax(0,1fr)}
+#page-tabs .tab{scroll-margin:10px}
+
 </style>
 </head>
 <body>
@@ -1299,6 +1380,7 @@ button { touch-action: manipulation; }
     <nav id="page-tabs">
       <button class="tab active" data-page="mix">MAIN MIX</button>
       <button class="tab" data-page="launch">SEQUENCER</button>
+      <button class="tab" data-page="controller">CONTROLLER</button>
       <button class="tab" data-page="dx">DX</button>
       <button class="tab" data-page="fx">FX</button>
       <button class="tab" data-page="m1">M-ONE</button>
@@ -1346,6 +1428,7 @@ button { touch-action: manipulation; }
             <button class="seq-btn" id="seq-stop" title="Stop">&#9632;</button>
             <button class="seq-btn" id="seq-rec" title="Record">&#9679;</button>
           </div>
+          <button hidden class="edit-btn" id="focus-roll">Focus roll</button>
           <div class="seq-modes">
             <button class="seq-mode active" data-mode="mono">MONO</button>
             <button class="seq-mode" data-mode="poly">POLY</button>
@@ -1530,6 +1613,7 @@ button { touch-action: manipulation; }
     <!-- VISUALS: track bars that follow the notes the unit plays (viz.js) -->
     <section id="page-viz" class="page hidden"></section>
 
+    <section id="page-controller" class="page hidden"></section>
     <section id="page-set" class="page hidden"></section>
   </div>
 
@@ -2980,6 +3064,222 @@ const MIDIManager = (() => {
 
 </script>
   <script>
+// Display the merged Bluetooth stream. Never echo incoming notes.
+const Studio = (() => {
+  const panel = document.getElementById('page-controller');
+  const storage = 'studio.mpk.v1';
+  let running=false, map = {}, focus = 'K1', learning = false, bank = 0, track = 7;
+  try { map = JSON.parse(localStorage.getItem(storage)) || {}; } catch {}
+  const params = {7:'Volume',10:'Pan',74:'Cutoff',91:'Reverb'};
+  const $ = id => panel.querySelector('#'+id);
+  const title = id => id[0]==='K' ? 'Knob '+id.slice(1) : 'Pad '+id;
+  panel.innerHTML = `
+    <div class="st-head"><div><small>CONTROLLER</small><h2>MPK mini mk3</h2></div><button id="st-track"></button></div>
+    <div id="st-stream" aria-label="Latest MIDI event">Waiting for MIDI input</div>
+    <div class="st-deck">
+      <section><h3>Knobs</h3><div id="st-knobs" class="st-grid"></div></section>
+      <section><h3>Pads <button id="st-bank">Bank A ⇄</button></h3><div id="st-pads" class="st-grid"></div></section>
+    </div>
+    <div id="st-keys" aria-label="Keyboard activity"></div>
+    <section class="st-edit">
+      <h3 id="st-title"></h3>
+      <div class="st-actions"><button id="st-learn">Learn</button><button id="st-forget">Forget</button>
+      <select id="st-target" aria-label="Destination"></select></div>
+      <p id="st-status" role="status"></p>
+      <label id="st-armrow"><input type="checkbox" id="st-arm"> Enable mapped output on this tab</label>
+      <p>Playback and USB input share this stream. Learn with playback stopped. The original control may still affect the instrument.</p>
+    </section>`;
+  const arm = $('st-arm'), target = $('st-target'), status = $('st-status');
+  const save = () => {try {localStorage.setItem(storage,JSON.stringify(map));} catch {status.textContent='Storage unavailable. Changes last for this session.';}};
+  const cards = new Map(), values = new Map();
+  const knob = () => focus.startsWith('K');
+  function paint(id) {
+    const b=cards.get(id), m=map[id], val=values.get(id);
+    if (!b) return;
+    b.setAttribute('aria-pressed',String(focus===id));
+    b.children[0].textContent=id;
+    b.children[1].textContent=val ?? '–';
+    b.children[2].textContent=m ? params[m.to] || (m.to==='track'?'Track '+(m.part+1):m.key.split('/')[1]+' '+m.key.split('/')[2]) : 'Unassigned';
+    b.style.setProperty('--level', (val||0)*100/127+'%');
+  }
+  function select(id) {
+    focus=id; learning=false;
+    $('st-title').textContent=title(id)+(map[id]?' · '+map[id].key.replaceAll('/',' '):'');
+    $('st-learn').textContent='Learn';
+    $('st-forget').disabled=target.disabled=!map[id];
+    target.innerHTML='<option value="">Monitor only</option>'+(knob()
+      ? Object.entries(params).map(([v,n])=>'<option value="'+v+'">'+n+' · selected track</option>').join('')
+      : '<option value="track">Set knob destination</option>');
+    target.value=map[id]?.to||'';
+    status.textContent=map[id]?'Learned on this device.':'Tap Learn, then '+(knob()?'turn this knob.':'strike this pad.');
+    cards.forEach((_,k)=>paint(k));
+  }
+  function deck(){
+    cards.clear();
+    for(const [container,ids] of [['st-knobs',[1,2,3,4,5,6,7,8]],['st-pads',[5,6,7,8,1,2,3,4]]]){
+      const root=$(container); root.replaceChildren();
+      for(const i of ids){
+        const id=(container==='st-knobs'?'K':bank?'B':'A')+i;
+        const b=document.createElement('button'); b.innerHTML='<span></span><strong></strong><small></small>';
+        b.setAttribute('aria-label',title(id)); b.onclick=()=>select(id); cards.set(id,b);root.append(b);
+      }
+    }
+    $('st-bank').textContent='Bank '+(bank?'B':'A')+' ⇄';
+    select(knob()?focus:(bank?'B':'A')+focus.slice(1));
+  }
+  const keys=Array.from({length:25},(_,i)=>{
+    const el=document.createElement('i');
+    if([1,3,6,8,10].includes(i%12))el.className='black';
+    $('st-keys').append(el);return el;
+  });
+  const held=new Set();
+  function setTrack(p){track=p;$('st-track').textContent=SEQTRAK.TRACKS[p].name+' ›';}
+  $('st-track').onclick=()=>document.querySelector('[data-page="mix"]').click();
+  $('st-bank').onclick=()=>{bank=1-bank;deck();};
+  $('st-learn').onclick=()=>{
+    arm.checked=false;
+    learning=!learning;
+    $('st-learn').textContent=learning?'Cancel':'Learn';
+    status.textContent=learning?(knob()?'Turn one knob now…':'Strike one pad now…'):'Learning cancelled.';
+  };
+  $('st-forget').onclick=()=>{arm.checked=false;delete map[focus];values.delete(focus);save();select(focus);};
+  target.onchange=()=>{
+    arm.checked=false;
+    if(target.value==='track'){
+      const n=prompt('Track number for the next knob movements (1–11)', '8');
+      if(!n||!Number.isInteger(+n)||+n<1||+n>11){select(focus);return;}
+      map[focus].part=+n-1;
+    }
+    map[focus].to=target.value;save();select(focus);
+  };
+  arm.onchange=()=>{learning=false;select(focus);};
+  const reset=()=>{arm.checked=false;learning=false;held.clear();keys.forEach(k=>k.classList.remove('lit'));select(focus);};
+  document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',reset));
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)reset();});
+  const sent=new Map();
+  function input(d){
+    if(panel.classList.contains('hidden')||document.hidden||d.length!==3)return;
+    const type=d[0]>>4, ch=(d[0]&15)+1, num=d[1], cc=type===11;
+    if(!cc&&type!==8&&type!==9)return;
+    const v=type===8?0:d[2], key='Ch'+ch+'/'+(cc?'CC':'Note')+'/'+num;
+    if(cc&&performance.now()-(sent.get(key)??-Infinity)<250)return;
+    $('st-stream').textContent=key.replaceAll('/','  ·  ')+'  →  '+v;
+    if(!cc){
+      if(v)held.add(key);else held.delete(key);
+      const idx=num-48;
+      if(keys[idx])keys[idx].classList.toggle('lit',[...held].some(k=>k.endsWith('/'+num)));
+    }
+    const match=Object.keys(map).find(id=>map[id].key===key);
+    if(learning){
+      if(cc!==knob()||(!cc&&!v))return;
+      if(match&&match!==focus){status.textContent='Already assigned to '+title(match)+'. Forget it there first.';return;}
+      map[focus]={key,to:''};values.set(focus,v);save();select(focus);return;
+    }
+    if(!match)return;
+    values.set(match,v);paint(match);
+    const m=map[match];
+    if(running||!arm.checked||!m.to||!MIDIManager.isConnected())return;
+    if(!cc&&v&&m.to==='track'){
+      setTrack(m.part);status.textContent='Knob destination: '+SEQTRAK.TRACKS[track].name;return;
+    }
+    if(!cc||!Object.hasOwn(params,m.to))return;
+    const out='Ch'+(track+1)+'/CC/'+m.to;
+    if(out===key||Object.values(map).some(x=>x.key===out)){
+      status.textContent='Skipped output: destination already used as an input.';return;
+    }
+    sent.set(out,performance.now());MIDIManager.sendCC(track,+m.to,v);
+  }
+  deck();setTrack(track);
+  function transport(v){
+    running=v;
+    if(v){ reset();status.textContent='Monitoring playback. Stop to learn or enable output.'; }
+    arm.disabled=$('st-learn').disabled=running;
+  }
+  return {input,setTrack,reset,transport};
+})();
+
+</script>
+  <script>
+// A page is a window into the current pattern, never a new launch.
+const PatternPages = (() => {
+  let clipboard=null, position=0, context='';
+  function attach({wrap,scr,grid,events,total,offset,pageTicks,identity,zoom,commit}){
+    if(identity!==context){position=0;context=identity;}
+    const bar=document.createElement('section');
+    bar.className='page-strip';
+    bar.innerHTML='<div class="page-map"></div><div class="page-ops"><button>Fit</button><button>Copy page</button><button>Paste</button><button>Duplicate</button></div><output></output>';
+    const map=bar.firstChild, msg=bar.lastChild;
+    const count=Math.ceil(total/pageTicks);
+    const start=e=>Math.max(0,e.time-offset);
+    const inPage=i=>events.filter(e=>Math.floor(start(e)/pageTicks)===i);
+    const buttons=[];
+    let selected=Math.min(count-1,Math.floor(position*total/pageTicks));
+    function paint(){
+      buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===selected)));
+      msg.textContent='Page '+(selected+1)+' · '+inPage(selected).length+' notes'+(clipboard?' · Copied P'+clipboard.page:'');
+    }
+    function jump(i){
+      selected=i;
+      const inner=scr.querySelector('.pr-inner');
+      zoom(Math.max(1,total/pageTicks)); const width=(scr.clientWidth-46)*Math.max(1,total/pageTicks);
+      inner.style.width='calc(46px + (100% - 46px) * '+Math.max(1,total/pageTicks)+')';
+      position=i*pageTicks/total;
+      scr.scrollLeft=position*width;
+      paint();
+    }
+    for(let i=0;i<count;i++){
+      const b=document.createElement('button');b.textContent='P'+(i+1);
+      const notes=inPage(i);
+      for(const e of notes){
+        const dot=document.createElement('i');
+        dot.style.left=((start(e)%pageTicks)*100/pageTicks)+'%';
+        dot.style.width=Math.max(2,Math.min(e.gate,pageTicks-start(e)%pageTicks)*100/pageTicks)+'%';
+        dot.style.bottom=(4+(e.note%12))+'px';b.append(dot);
+      }
+      b.onclick=()=>jump(i);map.append(b);buttons.push(b);
+      if(i){
+        const line=document.createElement('i');line.className='page-line';line.style.left=(100*i*pageTicks/total)+'%';grid.append(line);
+      }
+    }
+    function copy(){
+      const notes=inPage(selected).map(e=>({time:e.time-offset-selected*pageTicks,note:e.note,vel:e.vel,gate:e.gate}));
+      if(!notes.length){msg.textContent='No notes starting on this page.';return false;}
+      clipboard={page:selected+1,notes};paint();return true;
+    }
+    function paste(i){
+      if(!clipboard){msg.textContent='Copy a page first.';return;}
+      if(i>=count){msg.textContent='Extend the pattern first.';return;}
+      if(inPage(i).length){msg.textContent='Choose an empty page to avoid overwriting notes.';return;}
+      const add=clipboard.notes.map(e=>({...e,time:e.time+i*pageTicks+offset}));
+      if(add.some(e=>e.time<0||e.time>=total||e.time+e.gate>total+offset)){
+        msg.textContent='Selection exceeds the pattern. Extend it first.';return;
+      }
+      const error=commit(add);
+      if(error)msg.textContent=error;
+      else jump(i);
+    }
+    const [fit,c,p,d]=bar.querySelectorAll('.page-ops button');
+    fit.onclick=()=>{zoom(1);scr.querySelector('.pr-inner').style.width='100%';scr.scrollLeft=0;position=selected=0;paint();};
+    c.onclick=copy;p.onclick=()=>paste(selected);d.onclick=()=>{if(copy())paste(selected+1);};
+    wrap.insertBefore(bar,scr);paint();
+    const restore=()=>{scr.scrollLeft=position*(grid.clientWidth+2);};
+    restore();
+    const observer=new ResizeObserver(()=>{
+      if(!scr.isConnected){observer.disconnect();return;}
+      if(scr.clientWidth)restore();
+    });
+    observer.observe(scr);
+    scr.addEventListener('scroll',()=>{
+      position=scr.scrollLeft/Math.max(1,grid.clientWidth);
+      const next=Math.min(count-1,Math.floor(position*total/pageTicks+0.02));
+      if(selected!==next){selected=next;paint();}
+    });
+  }
+  return {attach};
+})();
+
+</script>
+  <script>
 /* ============================================
    FULLBAN SEQ-TRAK — Main App v9p
    MAIN MIX (mixer + sound), LAUNCH + SEQ (clips, 64 pads, chords, piano roll), DX, FX, M-ONE
@@ -3467,6 +3767,7 @@ const MIDIManager = (() => {
     if (!(p >= 0 && p <= 10)) return;
     const changed = p !== selTrack;
     selTrack = p;
+    Studio.setTrack(p);
     stripsEl.querySelectorAll('.strip').forEach(s => s.classList.toggle('sel', +s.dataset.track === p));
     buildSound(p);
     if (!fromUnit && MIDIManager.isConnected()) MIDIManager.send(SEQTRAK.buildParam(SEQTRAK.CURRENT_PART, p));
@@ -4004,10 +4305,11 @@ const MIDIManager = (() => {
   // v9ac: whatever is read from the unit for a track's selected clip also says whether that clip holds notes (notes added on the SEQTRAK itself)
   function markHas(p, v) { try { if (typeof patSel[p] === 'number') { setHas(p, patSel[p], v); paintHas(); } } catch (e) {} }
   async function readRoll(p) {
+    const originalPattern=patSel[p];
     const list = [];
     for (let idx = 0; idx < 1024; idx++) {
       const d = await askRetry(SEQTRAK.ROLL.readAddr(p, idx), 450, 3);
-      if (d === null) return null;                      // lost replies: don't trust a partial list
+      if (d === null || originalPattern !== patSel[p]) { rollEvents[p]=null; return null; } // lost replies: don't trust a partial list
       if (d.length < 8) break;                          // empty reply = end of the list
       list.push({ idx, time: (d[0] << 7) | d[1], type: d[2], note: d[3], vel: d[4], gate: (d[6] << 7) | d[7] });
     }
@@ -4153,10 +4455,25 @@ const MIDIManager = (() => {
   // ---- mode tabs ----
   document.querySelectorAll('.seq-mode').forEach(b => b.addEventListener('click', () => {
     seqMode = b.dataset.mode;
+    if(seqMode==='roll'&&usesRoll(seqTrack)&&matchMedia('(max-width: 800px), (pointer:coarse)').matches)focusEditor(true);
     document.querySelectorAll('.seq-mode').forEach(x => x.classList.toggle('active', x === b));
     renderSeq();
   }));
+  let prContext="";
+  const focusRoll=document.getElementById('focus-roll');
+  const launchPage=document.getElementById('page-launch');
+  function focusEditor(on){
+    launchPage.classList.toggle('focused',on);
+    focusRoll.textContent=on?'Show controls':'Focus roll';
+    launchPage.scrollTop=0;
+  }
+  focusRoll.onclick=()=>focusEditor(!launchPage.classList.contains('focused'));
   function renderSeq() {
+    focusRoll.hidden=seqMode!=='roll'||!usesRoll(seqTrack);
+    if(focusRoll.hidden && launchPage.classList.contains('focused')) focusEditor(false);
+    if(prContext!==seqTrack+':'+patSel[seqTrack]){
+      prContext=seqTrack+':'+patSel[seqTrack];pr.pending=null;pr.sel.clear();pr.selBox=null;
+    }
     unreg(seqBody);
     seqBody.innerHTML = '';
     seqBody.dataset.mode = seqMode;
@@ -4739,7 +5056,7 @@ const MIDIManager = (() => {
     if (e.code !== 'Space' || e.target.closest?.('input, textarea, select, [contenteditable]') || !launchVisible()) return;
     e.preventDefault(); e.stopImmediatePropagation();
   }, true);
-  const PR_HINT = 'LEFT-click adds a note (drag moves it). RIGHT-click deletes a note. MIDDLE-drag highlights notes; right-click the highlight for DELETE / COPY / PASTE / MOVE. TOUCH: a long-press does what right/middle-click does (on a note = delete; on empty then drag = highlight; on the highlight = menu).';
+  const PR_HINT = matchMedia('(pointer:coarse)').matches ? 'Tap to draw. Hold empty space to select. Pinch to zoom. Pan with two fingers.' : 'LEFT-click adds a note (drag moves it). RIGHT-click deletes a note. MIDDLE-drag highlights notes; right-click the highlight for DELETE / COPY / PASTE / MOVE. TOUCH: a long-press does what right/middle-click does (on a note = delete; on empty then drag = highlight; on the highlight = menu).';
   function inScale(n) { const sc = SCALES[cs.scale] || SCALES.Major; return sc.includes(((n - cs.key) % 12 + 12) % 12); }
   function snapPitch(n) { if (!pr.snap) return n; for (let d = 0; d < 12; d++) { if (inScale(n - d)) return n - d; if (inScale(n + d)) return n + d; } return n; }
   // ---- v9an: pinch zoom on the piano roll (spread sideways = zoom time, spread up/down = fewer, bigger pitch rows) ----
@@ -5010,6 +5327,9 @@ const MIDIManager = (() => {
       if (l.kind === 'place' && pr.pending) {
         clearGhost();
         const add = notesAt(aim(ev), pr.pending.clip), pd = pr.pending;
+        if (add.length !== pd.clip.notes.length) {
+          pr.pending=null; renderSeq(); seqMsg.textContent='Selection exceeds the pattern. No notes changed.'; return;
+        }
         if (pd.off || add.length) pr.pending = null;
         if (!add.length) { renderSeq(); return; }
         if (pd.off && add.length === pd.src.length && add.every((k, i) => k.time === pd.src[i].time && k.note === pd.src[i].note)) { renderSeq(); return; }   // dropped back where it was
@@ -5048,7 +5368,8 @@ const MIDIManager = (() => {
         grid.appendChild(band.el); grid.setPointerCapture(ev.pointerId); return;
       }
       if (pr.pending && ev.pointerType === 'mouse') {                                  // MOVE / PASTE waiting for a left-click
-        const add = notesAt(cellAt(ev), pr.pending.clip); if (!add.length) return;
+        const add = notesAt(cellAt(ev), pr.pending.clip);
+        if (add.length !== pr.pending.clip.notes.length) { seqMsg.textContent='Selection exceeds the pattern. Choose an earlier step.'; return; }
         const pd = pr.pending;
         pr.pending = null;                                                             // one paste / move per click
         if (pd.mode === 'move') { pr.sel.clear(); pr.selBox = null; rollEdit(p, pd.src, add); }
@@ -5097,7 +5418,7 @@ const MIDIManager = (() => {
     area.append(keys, grid);
     // beat ruler
     const ruler = document.createElement('div'); ruler.className = 'pr-ruler';
-    ruler.style.gridTemplateColumns = `repeat(${seqLen}, 1fr)`;
+    ruler.style.gridTemplateColumns = `repeat(${seqLen}, minmax(0,1fr))`;
     for (let s = 0; s < seqLen; s++) { const c = document.createElement('span'); c.textContent = s % 4 === 0 ? (s / 4 + 1) : ''; ruler.appendChild(c); }
     // v9an: pinch / ctrl+wheel zoom - the roll sits in a scroller; zooming in widens the inner block (ruler, notes, velocity stay lined up)
     const scr = document.createElement('div'); scr.className = 'pr-scr';
@@ -5146,6 +5467,20 @@ const MIDIManager = (() => {
     scr.appendChild(inner); wrap.appendChild(scr);
     scr.addEventListener('wheel', ev => { ev.preventDefault(); if (ev.ctrlKey) setZoomX(pr.zx * (ev.deltaY < 0 ? 1.25 : 0.8), ev.clientX); else if (ev.shiftKey) scr.scrollLeft += ev.deltaY; else { const lo = Math.max(0, Math.min(127 - pr.rows, pr.lowest + (ev.deltaY < 0 ? 2 : -2))); if (lo !== pr.lowest) { pr.lowest = lo; const sl = scr.scrollLeft; renderSeq(); const ns = seqBody.querySelector('.pr-scr'); if (ns) ns.scrollLeft = sl; } } }, { passive: false });
     seqBody.appendChild(wrap);
+    const pattern = patSel[p];
+    if(seqLen>32)ruler.classList.add('dense');
+    focusRoll.title=tk.name+' • Pattern '+(pattern+1);
+    PatternPages.attach({wrap, scr, grid, events:evs, total, offset:rollOff(p), pageTicks:16*TPS,
+      identity:[p,pattern,seqLen].join(':'),
+      zoom:z=>{pr.zx=z;},
+      commit:add=>{
+        if (!MIDIManager.isConnected()) return 'Connect the SEQTRAK first.';
+        if (busy || playing || recOn) return 'Stop playback and wait for sync.';
+        if (seqTrack!==p || patSel[p]!==pattern || rollEvents[p]!==evs) return 'Refresh the track first.';
+        if (evs.length+add.length>1024) return 'Too many events for this pattern.';
+        rollEdit(p,[],add);
+      }
+    });
     // start scrolled so the notes are in view
     if (evs.length && !pr.autoScrolled) {
       pr.autoScrolled = true;
@@ -5193,6 +5528,7 @@ const MIDIManager = (() => {
     if (v && !playing) playT0 = performance.now();
     if (!v) { playT0 = 0; lastTickAt = 0; }
     playing = v;
+    Studio.transport(v);
     if (v) startFree(); else stopFree();
     { const lg = document.getElementById('launch-grid'); if (lg) lg.classList.toggle('is-playing', v); }
     document.querySelectorAll('.seq-play, #seq-play').forEach(b => b.classList.toggle('on', v));
@@ -6066,6 +6402,7 @@ const MIDIManager = (() => {
 
   // ---- Incoming MIDI: everything the SEQTRAK sends moves the matching control ----
   MIDIManager.onMidiMessage = (data) => {
+    Studio.input(data);
     if (data[0] === 0xF0) {
       const pc = SEQTRAK.parseParamChange(data);
       if (!pc) return;
@@ -6199,7 +6536,7 @@ const MIDIManager = (() => {
       }
     });
   }
-  MIDIManager.onDisconnect = () => updateMidiStatus(false);
+  MIDIManager.onDisconnect = () => { Studio.reset(); updateMidiStatus(false); };
   // Bluetooth status light: green connected, amber reconnecting, red lost (tap MIDI to retry)
   MIDIManager.onBleState = st => {
     midiBtn.classList.toggle('reconnecting', st === 'reconnecting');

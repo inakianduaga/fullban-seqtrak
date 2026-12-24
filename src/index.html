@@ -29,6 +29,7 @@
     <nav id="page-tabs">
       <button class="tab active" data-page="mix">MAIN MIX</button>
       <button class="tab" data-page="launch">SEQUENCER</button>
+      <button class="tab" data-page="controller">CONTROLLER</button>
       <button class="tab" data-page="dx">DX</button>
       <button class="tab" data-page="fx">FX</button>
       <button class="tab" data-page="m1">M-ONE</button>
@@ -76,6 +77,7 @@
             <button class="seq-btn" id="seq-stop" title="Stop">&#9632;</button>
             <button class="seq-btn" id="seq-rec" title="Record">&#9679;</button>
           </div>
+          <button hidden class="edit-btn" id="focus-roll">Focus roll</button>
           <div class="seq-modes">
             <button class="seq-mode active" data-mode="mono">MONO</button>
             <button class="seq-mode" data-mode="poly">POLY</button>
@@ -260,6 +262,7 @@
     <!-- VISUALS: track bars that follow the notes the unit plays (viz.js) -->
     <section id="page-viz" class="page hidden"></section>
 
+    <section id="page-controller" class="page hidden"></section>
     <section id="page-set" class="page hidden"></section>
   </div>
 
@@ -271,6 +274,8 @@
   <script src="knob.js"></script>
   <script src="ble-midi.js"></script>
   <script src="midi.js"></script>
+  <script src="studio.js"></script>
+  <script src="pages.js"></script>
   <script src="app.js"></script>
   <script src="settings.js"></script>
   <script src="viz.js"></script>
