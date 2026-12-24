@@ -1771,7 +1771,7 @@
   }, true);
 
   // ======================= PIANO ROLL (MPC style) =======================
-  const pr = { tool: 'draw', grid: 120, len: 120, lowest: matchMedia('(pointer:coarse)').matches ? 54 : 48, rows: matchMedia('(pointer:coarse)').matches ? 16 : 36, snap: true, sel: new Set(), vel: 100, clip: null, pending: null, selBox: null, zx: 1 };
+  const pr = { tool: 'draw', grid: 120, len: 120, lowest: matchMedia('(pointer:coarse)').matches ? 54 : 48, rows: matchMedia('(pointer:coarse)').matches ? (innerHeight>950 ? 30 : 16) : (innerHeight<950 ? 24 : 36), snap: true, sel: new Set(), vel: 100, clip: null, pending: null, selBox: null, zx: 1 };
   window.addEventListener('keydown', e => { if (e.key === 'Escape' && pr.pending) { pr.pending = null; renderSeq(); } });
   // v9aw: SPACE = play / stop while the sequencer page is open (from swazi-71)
   window.addEventListener('keydown', e => {

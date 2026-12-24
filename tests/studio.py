@@ -5,9 +5,9 @@ from playwright.sync_api import sync_playwright
 
 with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=os.getenv("CHROMIUM"))
-    for width,height in [(360,780),(384,824),(412,915),(780,360),(915,412),(1440,900)]:
-        page=browser.new_page(viewport=dict(width=width,height=height),has_touch=width<1000)
-        page.set_default_timeout(3000)
+    for width,height in [(360,780),(384,824),(412,915),(780,360),(915,412),(834,1194),(1194,834),(834,1210),(1210,834),(1280,720),(1366,768),(1440,900),(1920,1080),(2560,1440)]:
+        page=browser.new_page(viewport=dict(width=width,height=height),has_touch=width<=1210)
+        page.set_default_timeout(6000)
         errors=[]
         page.on("pageerror",lambda e: errors.append(str(e)))
         page.goto((Path(__file__).resolve().parents[1]/"index.html").as_uri())
@@ -21,7 +21,15 @@ with sync_playwright() as pw:
             assert find('.mix-left').is_visible()
             find('[data-view=tracks]').click()
             assert find('.strip').first.bounding_box()['width']>=70
+        else:
+            assert find('.mix-left').is_visible() and find('.mix-right').is_visible()
+            assert find('.strip').first.bounding_box()['width']>=54
+            assert find('.mix-right').evaluate('e=>e.scrollWidth<=e.clientWidth+1')
         find('[data-page=controller]').click()
+        if width>=1100:
+            assert find('.st-edit').bounding_box()['x']>find('.st-deck').bounding_box()['x']
+            assert find('#st-arm').bounding_box()['y']<height-44
+        assert find('#page-controller').evaluate('e=>e.scrollWidth<=e.clientWidth+1')
         find('#st-learn').click()
         send(0xb7,0x5b,0x56)
         assert 'Ch8 CC 91' in find('#st-title').inner_text()

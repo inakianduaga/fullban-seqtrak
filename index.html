@@ -1447,6 +1447,71 @@ button { touch-action: manipulation; }
  #page-mix.show-clips .clip-grid:not(.cg-maximised){width:max(100%,760px)}
 }
 
+/* Wide mixer and sound inspector. Keep all clip columns aligned. */
+@media(min-width:1101px){
+ #page-mix{grid-template-columns:minmax(0,clamp(65%,calc(100% - 410px),66%)) minmax(0,1fr)}
+ #page-mix .mix-left{overflow:auto}
+ #page-mix .mix-strips{flex:1.15 0 310px}
+ #page-mix .clip-grid:not(.cg-maximised){flex:1 0 264px}
+ #page-mix .snd-head{flex-wrap:wrap;gap:7px}
+ #page-mix .snd-head-info{flex:1 0 100%;min-width:0;max-width:100%}
+ #page-mix .snd-head-name{font-size:clamp(16px,1.3vw,24px)}
+ #page-mix .strip-name,#page-mix .strip-type{min-height:28px;font-size:10px}
+ #page-mix .strip-m,#page-mix .strip-s{min-height:32px;font-size:12px}
+ #page-mix .cg-scan button,#page-mix .snd-head button{min-height:36px}
+ .seq-tracks .lg-ms button,.seq-top button,.pr-tb button{min-height:32px}
+ .seq-tracks .lg-ms button{font-size:12px}
+}
+@media(min-width:1101px) and (pointer:coarse){
+ #page-mix .strip-btns{display:grid;grid-template-columns:1fr;width:100%;flex-shrink:0}
+ #page-mix .strip-m,#page-mix .strip-s,#page-mix .strip-name,#page-mix .snd-head button{min-height:40px}
+ #page-mix .mix-strips{flex-basis:370px}
+ #page-mix .clip-grid:not(.cg-maximised){flex-basis:304px}
+}
+@media(min-width:1550px){
+ #page-mix{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+ .strip .strip-pan .knob-svg{width:36px!important;max-width:36px;flex-basis:36px}
+ #page-mix .strip-name,.cg-row .lr-clip,.pad64 .seq-step i{font-size:13px}
+ #page-mix .strip-snd{font-size:11px}
+ #page-mix .strip-type{font-size:11px}
+ .seq-mode,.pr-tb button,.tab{font-size:13px}
+ .pr-key{font-size:11px}
+}
+@media(min-width:780px) and (min-height:541px){
+ .page-strip{grid-template-columns:minmax(0,1fr) minmax(345px,35%);gap:5px 12px}
+ .page-strip output{grid-column:1/-1}
+ .page-map button{padding-inline:3px}
+ #page-launch.focused .pr-area{height:max(260px,calc(100dvh - 415px))}
+ #page-launch.focused .pr-key{font-size:10px}
+ #page-launch.focused .seq-top{justify-content:flex-start}
+ #page-launch.focused #focus-roll{margin-left:auto}
+ #page-launch.focused .seq-msg{max-height:18px}
+ .pr-tb button,.seq-top button{padding-inline:9px}
+}
+@media(min-width:1050px) and (min-height:541px){
+ #page-controller:not(.hidden){display:grid;grid-template-columns:minmax(0,1fr) minmax(278px,26%);grid-template-rows:auto auto auto auto;gap:10px 24px;align-content:start;padding:clamp(15px,3vh,52px) max(24px,calc((100% - 1720px)/2))}
+ .st-head{grid-column:1/-1}
+ #st-stream{grid-column:1;margin:0}
+ .st-deck{grid-column:1;align-items:start}
+ .st-edit{grid-column:2;grid-row:2/5;border:1px solid #253448;border-radius:12px;background:#111b29;padding:16px}
+ .st-actions{flex-wrap:wrap}
+ .st-actions button{flex:1}
+ .st-actions select{flex:1 0 100%}
+ .st-edit p,.st-edit label{font-size:14px;line-height:1.55;margin-top:18px}
+ #st-keys{grid-column:1;height:clamp(68px,11vh,148px)}
+ #page-controller .st-grid button{height:clamp(98px,14vh,178px);align-content:center;gap:5px}
+ #st-knobs strong{width:clamp(46px,6.8vh,94px);line-height:clamp(46px,6.8vh,94px);font-size:clamp(15px,1.2vw,24px)}
+ #page-controller .st-grid small,#page-controller .st-grid span{font-size:clamp(10px,.87vw,16px)}
+}
+@media(min-width:760px) and (max-width:1049px) and (orientation:portrait){
+ #page-controller{padding:24px}
+ #page-controller .st-grid button{min-height:130px}
+ #st-knobs strong{width:62px;line-height:62px}
+ #st-keys{height:100px}
+ .st-edit{padding-top:12px}
+ .st-edit p,.st-edit label{font-size:16px}
+}
+
 </style>
 </head>
 <body>
@@ -5146,7 +5211,7 @@ const PatternPages = (() => {
   }, true);
 
   // ======================= PIANO ROLL (MPC style) =======================
-  const pr = { tool: 'draw', grid: 120, len: 120, lowest: matchMedia('(pointer:coarse)').matches ? 54 : 48, rows: matchMedia('(pointer:coarse)').matches ? 16 : 36, snap: true, sel: new Set(), vel: 100, clip: null, pending: null, selBox: null, zx: 1 };
+  const pr = { tool: 'draw', grid: 120, len: 120, lowest: matchMedia('(pointer:coarse)').matches ? 54 : 48, rows: matchMedia('(pointer:coarse)').matches ? (innerHeight>950 ? 30 : 16) : (innerHeight<950 ? 24 : 36), snap: true, sel: new Set(), vel: 100, clip: null, pending: null, selBox: null, zx: 1 };
   window.addEventListener('keydown', e => { if (e.key === 'Escape' && pr.pending) { pr.pending = null; renderSeq(); } });
   // v9aw: SPACE = play / stop while the sequencer page is open (from swazi-71)
   window.addEventListener('keydown', e => {
