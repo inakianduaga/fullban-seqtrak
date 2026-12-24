@@ -1277,18 +1277,7 @@ button { touch-action: manipulation; }
 .st-head,.st-actions,.page-ops,.page-map{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .st-head small {font:700 10px system-ui;color:#79bcff;letter-spacing:2px}
 #st-stream {margin-top:12px;padding:12px;background:#10292e;color:#79f1d2;border-radius:9px;font:14px monospace}
-.st-deck,.st-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.st-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-#page-controller .st-grid button {padding:8px 0;display:grid;justify-items:center;gap:3px;position:relative;overflow:hidden;font-size:11px}
-.st-grid button:after {content:'';position:absolute;bottom:0;left:0;height:3px;width:var(--level);background:#66ead8}
-.st-grid strong {font:600 18px system-ui}
-.st-grid small {font:10px system-ui;color:#abc0d8}
-#st-knobs strong {background:radial-gradient(circle,#111c2a 60%,transparent 62%),conic-gradient(#67e6d1 var(--level),#354760 0);width:46px;line-height:46px;border-radius:50%;font-size:15px}
 #page-controller [aria-pressed=true],.page-strip [aria-pressed=true],#page-controller #st-learn{background:#163b61;border-color:#56acff;color:white}
-#st-keys {display:flex;margin:16px 0;height:64px;gap:2px}
-#st-keys i {background:#d4dfef;border-radius:0 0 4px 4px;flex:1}
-#st-keys i.black{background:#101b28;height:62%;margin:0 -2.2%;z-index:1;flex:.68}
-#st-keys i.lit{background:#32cdb5}
 .st-edit {border-top:1px solid #263648}
 .st-edit p,.st-edit label {font:13px/1.5 system-ui;color:#a8bdd2;margin:9px 0}
 .st-edit label{display:flex;gap:10px;align-items:center;min-height:44px}
@@ -1319,10 +1308,7 @@ button { touch-action: manipulation; }
  #page-controller{padding-top:10px}
 }
 @media(max-width:680px){
- .st-deck{grid-template-columns:1fr;gap:0}
  #page-controller h3{margin:4px 0}
- #st-keys{height:48px;margin:12px 0}
- #page-controller .st-grid button{padding:6px 0}
 }
 #page-launch.focused :is(.seq-tracks,.seq-modes,.seq-patterns,.seq-length,.seq-bpm,.pr-vtb,.seq-edit .danger){display:none}
 #page-launch.focused .seq-msg:empty{display:none}
@@ -1403,13 +1389,8 @@ button { touch-action: manipulation; }
  .st-head small{display:none}
  #page-controller .st-head h2{font-size:15px}
  #st-stream{grid-column:1;grid-row:1;margin:0}
- .st-deck{grid-column:1;grid-row:2;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
- #st-keys{grid-column:1;grid-row:3;height:38px;margin:2px 0}
  .st-edit{grid-column:2;grid-row:2/4}
  #page-controller h3{margin:0 0 3px;min-height:38px;font-size:13px}
- #page-controller button#st-bank{min-height:36px}
- #page-controller .st-grid button{padding:4px 0;gap:1px}
- #st-knobs strong{width:36px;line-height:36px}
  .st-actions{flex-wrap:wrap}
  .st-actions button{flex:1}
  .st-actions select{flex:1 0 100%}
@@ -1481,22 +1462,14 @@ button { touch-action: manipulation; }
  #page-controller:not(.hidden){display:grid;grid-template-columns:minmax(0,1fr) minmax(278px,26%);grid-template-rows:auto auto auto auto;gap:10px 24px;align-content:start;padding:clamp(15px,3vh,52px) max(24px,calc((100% - 1720px)/2))}
  .st-head{grid-column:1/-1}
  #st-stream{grid-column:1;margin:0}
- .st-deck{grid-column:1;align-items:start}
  .st-edit{grid-column:2;grid-row:2/5;border:1px solid #253448;border-radius:12px;background:#111b29;padding:16px}
  .st-actions{flex-wrap:wrap}
  .st-actions button{flex:1}
  .st-actions select{flex:1 0 100%}
  .st-edit p,.st-edit label{font-size:14px;line-height:1.55;margin-top:18px}
- #st-keys{grid-column:1;height:clamp(68px,11vh,148px)}
- #page-controller .st-grid button{height:clamp(98px,14vh,178px);align-content:center;gap:5px}
- #st-knobs strong{width:clamp(46px,6.8vh,94px);line-height:clamp(46px,6.8vh,94px);font-size:clamp(15px,1.2vw,24px)}
- #page-controller .st-grid small,#page-controller .st-grid span{font-size:clamp(10px,.87vw,16px)}
 }
 @media(min-width:760px) and (max-width:1049px) and (orientation:portrait){
  #page-controller{padding:24px}
- #page-controller .st-grid button{min-height:130px}
- #st-knobs strong{width:62px;line-height:62px}
- #st-keys{height:100px}
  .st-edit{padding-top:12px}
  .st-edit p,.st-edit label{font-size:16px}
 }
@@ -1549,4 +1522,70 @@ button { touch-action: manipulation; }
  #page-launch:not(.focused) .seq-lbl{display:none}
  #page-launch:not(.focused) .seq-top{column-gap:4px}
  #page-launch:not(.focused) :is(.pattern-btn,.len-btn){width:clamp(29px,5.7vw,39px)}
+}
+
+/* MPK mini MK3. Keep the deck and keys in proportion as one instrument. */
+#page-controller #st-track{padding:0 6px;max-width:48%}
+.st-deck{
+ position:relative;container-type:inline-size;grid-column:1;align-self:start;justify-self:center;
+ width:100%;aspect-ratio:1.85;margin:12px auto;border-radius:8px;
+ background:linear-gradient(90deg,#c40e24 1%,transparent 1.1% 98.9%,#c40e24 99%),
+ linear-gradient(120deg,#151618,#323235 65%,#1d1d1e);
+ box-shadow:inset 0 2px #ffffff38,inset 0 -3px #0008,0 5px 12px #0005;
+}
+.st-left{position:absolute;left:2%;top:6%;width:12%;text-align:center;display:grid;justify-items:center;gap:1cqw}
+.st-left b{font:italic 1000 3.3cqw system-ui;letter-spacing:-.16cqw}
+.st-left small{font:600 1.85cqw system-ui;color:#ccc}
+#st-stick{background:#08090b;border-radius:50%;width:9cqw;aspect-ratio:1;display:grid;place-items:center;box-shadow:0 1px 2px #666}
+#st-stick i{width:72%;aspect-ratio:1;border-radius:50%;transform:translate(var(--x,0%),var(--y,0%));background:radial-gradient(circle at 45% 45%,#da1427 42%,#940617 64%,#f44146 70%);box-shadow:0 2px 6px #000}
+.st-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,1fr);position:absolute}
+#st-pads{left:15%;width:42%;top:5%;height:40%;gap:1cqw}
+#st-knobs{left:58%;width:40%;top:14%;height:33%}
+#page-controller .st-grid button{display:grid;align-content:center;justify-items:center;position:relative;min-width:0;min-height:0;padding:0;gap:.12cqw;grid-template-columns:100%;font-size:clamp(9px,1.6cqw,17px)}
+#page-controller #st-pads button{background:linear-gradient(#303137,#212127);border:1px solid #9a454d;border-bottom:3px solid #8e2635;border-radius:1cqw;box-shadow:0 2px 4px #0009,inset 0 1px #ffffff20}
+#page-controller #st-pads button[aria-pressed=true]{border-color:#ff6574;background:#53202c}
+#page-controller #st-pads .hit{background:#cb243e;border-color:#ffabb2;box-shadow:0 0 9px #ff5e7080}
+.st-grid small{font:500 clamp(8px,1.45cqw,16px) system-ui;color:#d4d7dc;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#st-pads strong{font:700 clamp(10px,2.4cqw,26px) system-ui}
+#page-controller #st-knobs button{background:none;border:none}
+#st-knobs span{position:absolute;top:0;left:0;font:600 clamp(8px,1.4cqw,15px) system-ui}
+#st-knobs strong{display:grid;place-items:center;width:6.25cqw;aspect-ratio:1;border-radius:50%;position:relative;font-size:clamp(9px,1.8cqw,20px);background:radial-gradient(#141518 45%,transparent 65%),conic-gradient(#101113,#56585b,#111214,#414244,#101113);box-shadow:0 2px 4px #000,inset 0 1px #ffffff40}
+#st-knobs strong:before{content:'';position:absolute;inset:0;border-radius:50%;background:linear-gradient(white,white) center 3% / 6% 18% no-repeat;transform:rotate(var(--angle))}
+#st-knobs [aria-pressed=true] strong{outline:2px solid #ff5465}
+.st-console{position:absolute;left:59%;width:38%;top:3%;height:10%;display:flex;align-items:center;gap:1cqw}
+#st-display{flex:1;background:#08151c;color:#b1ecff;font:600 clamp(9px,2cqw,20px) monospace;text-align:center;border-radius:4px;padding:.5cqw 0;box-shadow:inset 0 0 3px black}
+#st-bank{display:flex;gap:.5cqw}
+#page-controller #st-bank button{width:8cqw;height:5.7cqw;min-height:0;max-height:52px;padding:0;font-size:clamp(10px,2cqw,16px);border-radius:4px;background:#1a1b1e;border-color:#555}
+#page-controller #st-bank [aria-pressed=true]{background:#972438;border-color:#ff6073}
+#st-keys{position:absolute;display:flex;left:3%;bottom:1%;width:94%;height:49%;background:#090a0d;border-top:3px solid #07080a}
+#st-keys i{background:linear-gradient(#bbb,#fafafa 12%,#e7e7e8);border-radius:0 0 3px 3px;flex:1;border-right:1px solid #333;box-shadow:inset 0 -3px #0003}
+#st-keys i.black{position:absolute;transform:translateX(-50%);width:3.85%;height:62%;background:linear-gradient(90deg,#09090a,#252528 32%,#19191b 90%,#070709);box-shadow:0 2px 3px #0008,inset 0 -5px #09090a}
+#st-keys i.lit{background:#ff4d61}
+@media(min-width:1050px) and (min-height:541px){
+ .st-deck{margin:0;max-width:calc((100dvh - 220px)*1.85)}
+}
+@media(orientation:landscape) and (max-height:540px) and (max-width:1100px){
+ #page-controller{grid-template-columns:minmax(0,1fr) 240px;gap:3px 10px;padding:4px 8px}
+ .st-deck{grid-row:1/4;max-width:calc((100dvh - 90px)*1.85);margin:0}
+ #page-controller #st-stream{grid-column:2;grid-row:2;font-size:11px;padding:5px}
+ #page-controller #st-track{min-height:34px;font-size:12px}
+ #page-controller .st-edit{grid-row:3;grid-column:2}
+ #page-controller h3{min-height:26px}
+ #page-controller .st-edit p{line-height:1.3}
+}
+@media(max-width:600px){
+ #page-controller .st-head small,#st-knobs small,#st-pads small{display:none}
+ #page-controller .st-head h2{font-size:18px}
+ #page-controller #st-stream{margin-top:5px;padding:8px;font-size:12px}
+ #page-controller h3{min-height:26px;font-size:14px}
+ #page-controller .st-actions{gap:4px}
+ #page-controller .st-actions :is(select,button){padding:0 7px;font-size:12px}
+ .st-deck{aspect-ratio:1.42}
+ #st-knobs strong{width:7.6cqw}
+ #st-knobs span{left:1px;top:-2px;font-size:7px}
+ #st-keys{height:39%}
+ #st-pads{height:47%;gap:.6cqw}
+ #st-knobs{height:38%;top:18%}
+ .st-console{height:13%}
+ #page-controller #st-bank button{width:10cqw;height:9cqw}
 }

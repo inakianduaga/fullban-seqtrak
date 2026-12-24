@@ -30,6 +30,16 @@ with sync_playwright() as pw:
             assert find('.st-edit').bounding_box()['x']>find('.st-deck').bounding_box()['x']
             assert find('#st-arm').bounding_box()['y']<height-44
         assert find('#page-controller').evaluate('e=>e.scrollWidth<=e.clientWidth+1')
+        pads=find('#st-pads button')
+        knobs=find('#st-knobs button')
+        assert pads.count()==knobs.count()==8
+        assert pads.last.bounding_box()['x']<knobs.first.bounding_box()['x']
+        assert find('#st-keys i').count()==25
+        assert find('#st-keys i.black').count()==10
+        assert knobs.first.bounding_box()['height']>=35
+        assert find('#st-keys').bounding_box()['y']>knobs.last.bounding_box()['y']
+        send(0xe7,0,96)
+        assert find('#st-stick').evaluate("e=>e.style.getPropertyValue('--x')")=='11%'
         find('#st-learn').click()
         send(0xb7,0x5b,0x56)
         assert 'Ch8 CC 91' in find('#st-title').inner_text()
@@ -47,7 +57,16 @@ with sync_playwright() as pw:
         find('#st-learn').click()
         send(0x90,60,22)
         assert 'Ch1 Note 60' in find('#st-title').inner_text()
+        assert find('#st-pads .hit').count()==1
+        find('#st-target').select_option('0')
+        assert 'KICK' in find('[aria-label="Pad A1"] small').text_content()
+        find('[aria-label="Bank B"]').click()
+        assert find('[aria-label="Pad B1"]').is_visible()
         send(0x80,60,0)
+        find('[aria-label="Bank A"]').click()
+        assert find('#st-pads .hit').count()==0
+        assert find('#st-target').input_value()=='0'
+        assert page.evaluate('sent')==[[7,74,82]]
         assert find('#st-keys .lit').count()==0
         send(0x97,64,30)
         assert find('#st-keys .lit').count()==1
