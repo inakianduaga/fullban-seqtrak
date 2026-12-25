@@ -300,8 +300,8 @@
 <style>
 #page-recorder{color:#e8eff9;background:#10141d;padding:clamp(10px,2vw,28px)}
 #page-recorder article{max-width:1120px;margin:auto;font:14px/1.45 system-ui}
-#page-recorder header,#page-recorder footer,#lr-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-#page-recorder h2{font-size:18px;margin:0 auto 0 0}
+#page-recorder footer,#lr-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
 #page-recorder button,#page-recorder select{background:#263145;color:inherit;border:1px solid #42516a;border-radius:8px;min-height:42px;padding:0 12px;font:600 14px system-ui;cursor:pointer}
 #page-recorder button:disabled{opacity:.42;cursor:default}
 #page-recorder #lr-record{background:#b92949;border-color:#ef6078;color:white}
@@ -313,23 +313,52 @@
 #lr-signal{color:#72dfca;margin-left:auto}
 #page-recorder p{color:#adbbd1;margin:10px 0}
 #page-recorder #lr-status{color:#ffd291}
-@media(max-height:500px){#lr-controls{margin-top:4px}#lr-roll{margin:5px 0}#page-recorder p{margin:4px 0}}
+#page-recorder{padding:6px clamp(6px,1vw,16px)}
+#page-recorder article{height:100%;display:flex;flex-direction:column;gap:5px}
+#lr-controls{margin:0;gap:6px}
+#lr-time{margin-left:auto;font-size:21px}
+#page-recorder #lr-signal{margin:0;color:#72dfca;font-size:13px;font-weight:500;min-width:106px}
+#lr-roll{flex:1 1 0;height:0;min-height:110px;margin:0;max-height:680px}
+.lr-info{display:flex;align-items:center;gap:6px}
+#page-recorder #lr-status{margin:0;font-size:13px}
+#page-recorder #lr-help{margin-left:auto;background:transparent;color:#9ac8fc;border:none;min-height:32px}
+#page-recorder footer{gap:6px}
+#page-recorder select{min-width:0}
+@media(min-width:540px) and (max-height:540px){
+ #app:has(#page-recorder:not(.hidden)) #topbar{display:none}
+ #page-recorder{padding-block:4px}
+ #page-recorder article{gap:4px}
+ #page-recorder #lr-signal{min-width:138px}
+}
+@media(max-width:539px){
+ #lr-controls{gap:4px}
+ #page-recorder button,#page-recorder select{font-size:13px;padding:0 7px}
+ #lr-time{font-size:17px}
+ #page-recorder #lr-signal{display:none}
+ #page-recorder #lr-signal.live{display:block;width:100%;min-height:26px}
+}
 </style>
 <script>
 (() => {
   const panel = document.getElementById('page-recorder');
   panel.innerHTML = `<article>
-    <header><h2>Linear Recorder</h2><span id="lr-time">00:00.0</span></header>
+    
     <div id="lr-controls"><button id="lr-record">● Record</button><button id="lr-stop">■ Stop</button>
-    <button id="lr-play">▶ Play</button><span id="lr-signal"></span></div>
+    <button id="lr-play">▶ Play</button><span id="lr-time">00:00.0</span><button id="lr-signal" aria-label="MIDI connection"></button></div>
     <canvas id="lr-roll" aria-label="Piano roll by MIDI channel"></canvas>
     <footer><select id="lr-takes" aria-label="Local recordings"></select>
     <button id="lr-export">Export MIDI</button><button id="lr-delete">Delete</button></footer>
-    <p id="lr-status" role="status"></p>
+    <div class="lr-info"><p id="lr-status" role="status"></p><button id="lr-help" aria-expanded="false" aria-controls="lr-guide">Setup</button></div><div id="lr-guide" hidden>
     <p>Connect the keyboard to SEQTRAK by USB. Enable MIDI Thru to Bluetooth in Yamaha’s app, then connect here via MIDI → Connect Bluetooth. Play a key to check the input.</p>
-    <p>Leave the sequencer stopped and keep this tab visible. All incoming notes, sustain and pitch bends are captured in real time. Takes stay in this browser. Playback uses the current sounds on the original channels.</p>
+    <p>Leave the sequencer stopped and keep this tab visible. All incoming notes, sustain and pitch bends are captured in real time. Takes stay in this browser. Playback uses the current sounds on the original channels.</p></div>
   </article>`;
   const el = id => document.getElementById('lr-'+id);
+  el('signal').onclick=()=>document.getElementById('midi-btn').click();
+  el('help').onclick=()=>{
+    el('guide').hidden=!el('guide').hidden;
+    el('help').setAttribute('aria-expanded',String(!el('guide').hidden));
+    if(!el('guide').hidden)el('guide').scrollIntoView({block:'nearest'});
+  };
   const list = el('takes'), canvas = el('roll'), ctx = canvas.getContext('2d');
   const msg = s => el('status').textContent = s;
   const prefix = 'linear.take.';
@@ -389,9 +418,10 @@
   function refresh(){
     for(const id of ['record','play','delete','export','takes'])el(id).disabled=!!mode||(id!=='record'&&!take);
     list.disabled=!!mode||dirty||!take;el('stop').disabled=!mode;
-    el('signal').textContent=lastInput|| (MIDIManager.isConnected()?'Connected':'MIDI offline');
+    el('signal').classList.toggle('live',!!lastInput);el('signal').textContent=lastInput|| (MIDIManager.isConnected()?'Connected':'MIDI offline');
     draw();
   }
+  new MutationObserver(()=>{if(!MIDIManager.isConnected())lastInput='';refresh()}).observe(document.getElementById('midi-btn'),{attributes:true,attributeFilter:['class']});
   function load(){
     notes=[];held.clear();controls.clear();pos=0;take=null;
     try{
@@ -417,7 +447,7 @@
     if(d.length===3 && (type===8||type===9||type===14||(type===11&&d[1]===64))){
       if(type===9&&d[2]){
         lastInput='CH '+((d[0]&15)+1)+' · Note '+d[1];
-        el('signal').textContent=lastInput;
+        el('signal').textContent=lastInput;el('signal').classList.add('live');
       }
       if(mode==='record')append(Math.round(performance.now()-start),Array.from(d));
     }
